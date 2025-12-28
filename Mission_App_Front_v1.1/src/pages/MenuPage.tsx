@@ -38,13 +38,13 @@ function MenuPage() {
                             <Button
                             width={{ base: "120px" }}
                             height={{ base: "35px" }}
-                            backgroundColor="#acaca9ff"
+                            backgroundColor="#000000ff"
                             border="1px solid #CCC"
                             borderRadius="5px"
                             fontSize="16px"
                             fontWeight="bold"
-                            color="#333"
-                            _hover={{ backgroundColor: "#BDBDBD" }} marginTop={5} marginBottom={3}
+                            color="#dcdcdcff"
+                            _hover={{ backgroundColor: "#acaca9ff", color: "#000000ff" }} marginTop={5} marginBottom={3}
                             >
                                 Administrador
                             </Button>

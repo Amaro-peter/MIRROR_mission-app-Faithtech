@@ -19,12 +19,15 @@ function Projects({ sizeOfIcon, sizeOfText }: ProjectsProps) {
         justifyContent={"center"}
         alignItems={"center"}
         backgroundColor={"transparent"}
+        _hover={{
+          bg: "#fea97fb0",
+        }}
         >
           <Flex
           direction={"column"}
           justifyContent={"center"}
           alignItems={"center"}
-          mb={1}
+          mb={0.25}
           >
             <IoBagOutline size={sizeOfIcon} />
             <Text fontSize={sizeOfText} color={"black"}>

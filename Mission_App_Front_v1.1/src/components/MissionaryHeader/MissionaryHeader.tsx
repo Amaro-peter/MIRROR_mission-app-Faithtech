@@ -20,12 +20,48 @@ import {
   Heading,
   Center,
   HStack,
+  Tab,
 } from '@chakra-ui/react';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-function MissionaryHeader({ unauthenticated = false }: { unauthenticated?: boolean }) {
+type Tab = 'Projeto' | 'Postagens';
+
+const DEFAULT_TAB: Tab = 'Projeto';
+
+interface MissionaryHeaderProps {
+  unauthenticated?: boolean;
+  // Controlled props: if activeTab is provided, component becomes controlled.
+  activeTab?: Tab;
+  //Initial value when uncontrolled
+  defaultActiveTab?: Tab;
+  //Notified on any tab change
+  onTabChange?: (tab: Tab) => void;
+
+}
+
+function MissionaryHeader({ 
+  unauthenticated = false,
+  activeTab: activeTabProp,
+  defaultActiveTab = DEFAULT_TAB,
+  onTabChange, 
+}: MissionaryHeaderProps) {
+   
+  const isControlled = activeTabProp !== undefined;
+  const [internalActiveTab, setInternalActiveTab] = useState<Tab>(defaultActiveTab);
+  const activeTab = isControlled ? activeTabProp! : internalActiveTab;;
+
+  const setActive = useCallback(
+    (tab: Tab) => {
+      if (!isControlled) {
+        setInternalActiveTab(tab);
+      } else {
+        onTabChange?.(tab);
+      }
+    },
+    [isControlled, onTabChange]
+  );
+
   // Fake data and hooks
-  const [activeTab, setActiveTab] = useState<string>('Projeto');
   const [linkValue, setLinkValue] = useState<string>('');
   const [imageLoaded] = useState<boolean>(true);
   
@@ -55,7 +91,6 @@ function MissionaryHeader({ unauthenticated = false }: { unauthenticated?: boole
   const { hasCopied: hasCopiedLink, onCopy: onCopyLink } = useClipboard(linkValue);
 
   // Fake handlers
-  const handleTabClick = (tab: string) => setActiveTab(tab);
   const handleEditClick = () => console.log('Navigate to edit');
   const handleFollowersClick = () => console.log('Navigate to followers');
   const handleFollowUnfollow = () => console.log('Toggle follow');
@@ -65,7 +100,13 @@ function MissionaryHeader({ unauthenticated = false }: { unauthenticated?: boole
   };
   const handleDonateClick = () => console.log('Navigate to donate');
 
-  const tabs = ['Projeto', 'Campanha', 'Postagens'];
+  const tabs = ['Projeto', 'Postagens'] as Tab[];
+
+  useEffect(() => {
+    if(!isControlled) {
+      onTabChange?.(internalActiveTab);
+    }
+  }, [internalActiveTab, isControlled, onTabChange]);
 
   return (
     <Container maxW="container.lg" px={{ base: 0, sm: 4 }}>
@@ -75,7 +116,7 @@ function MissionaryHeader({ unauthenticated = false }: { unauthenticated?: boole
         bg="white"
         color="black"
         border="1px solid"
-        borderColor="gray.600"
+        borderColor="gray.200"
         borderRadius={{ base: 8, md: 12 }}
         p={{ base: 4, sm: 5, md: 6 }}
         boxShadow="lg"
@@ -328,7 +369,7 @@ function MissionaryHeader({ unauthenticated = false }: { unauthenticated?: boole
           {tabs.map((tab) => (
             <VStack key={tab} spacing={0} flex={{ base: "none", sm: 1 }} w={{ base: "100%", sm: "auto" }}>
               <Button
-                onClick={() => handleTabClick(tab)}
+                onClick={() => setActive(tab as Tab)}
                 variant="ghost"
                 w="100%"
                 h="auto"

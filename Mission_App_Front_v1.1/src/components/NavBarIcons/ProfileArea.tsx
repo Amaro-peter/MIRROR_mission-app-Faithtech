@@ -17,7 +17,10 @@ function ProfileArea({ sizeOfText }: ProfileAreaProps) {
         justifyContent={"center"}
         alignItems={"center"}
         backgroundColor={"transparent"}
-        gap={2}
+        gap={0.25}
+        _hover={{
+          bg: "#fea97fb0",
+        }}
         >
           <Flex
           direction={"column"}

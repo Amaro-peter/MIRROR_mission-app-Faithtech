@@ -31,6 +31,9 @@ function LogOut({ sizeOfIcon, sizeOfText }: LogOutProps) {
         gap={2}
         mb={1}
         mt={1}
+        _hover={{
+          bg: "#fea97fb0",
+        }}
         >
           <IoIosLogOut size={sizeOfIcon} />
           <Text fontSize={sizeOfText}>Sair</Text>

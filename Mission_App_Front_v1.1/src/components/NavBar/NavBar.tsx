@@ -90,7 +90,7 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                   <HamburgerIcon w={6} h={6} color="black" />
                 </MenuButton>
                 <MenuList
-                  bg="#FFF6F1"
+                  bg="#ffffffff"
                   border="2px solid #ff8766b3"
                   boxShadow="0 6px 24px rgba(255, 168, 136, 0.18)"
                   zIndex={3001}
@@ -107,6 +107,7 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     fontFamily="Inter, sans-serif"
                     borderRadius="md"
                     border="1.5px solid #FFD2BC"
+                    mb={2}
                     _hover={{
                       bg: "#FF8866",
                       color: "white",
@@ -130,7 +131,7 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     border="1.5px solid #FFD2BC"
                     mb={2}
                     _hover={{
-                      bg: "#FFA888",
+                      bg: "#FF8866",
                       color: "white",
                       borderColor: "#FF8866",
                       boxShadow: "0 2px 8px rgba(255, 168, 136, 0.10)",
@@ -152,7 +153,7 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     border="1.5px solid #FFD2BC"
                     mb={2}
                     _hover={{
-                      bg: "#FFA888",
+                      bg: "#FF8866",
                       color: "white",
                       borderColor: "#FF8866",
                       boxShadow: "0 2px 8px rgba(255, 168, 136, 0.10)",
@@ -172,9 +173,8 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     fontFamily="Inter, sans-serif"
                     borderRadius="md"
                     border="1.5px solid #FFD2BC"
-                    mb={2}
                     _hover={{
-                      bg: "#FFA888",
+                      bg: "#FF8866",
                       color: "white",
                       borderColor: "#FF8866",
                       boxShadow: "0 2px 8px rgba(255, 168, 136, 0.10)",

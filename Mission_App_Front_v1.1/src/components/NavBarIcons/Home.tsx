@@ -19,12 +19,15 @@ function Home({ sizeOfIcon, sizeOfText }: HomeProps) {
         alignItems={"center"}
         backgroundColor={"transparent"}
         gap={1}
+        _hover={{
+          bg: "#fea97fb0",
+        }}
         >
           <Flex
           direction={"column"}
           justifyContent={"center"}
           alignItems={"center"}
-          mb={1}
+          mb={0.25}
           >
             <IoHomeOutline size={sizeOfIcon} />
             <Text fontSize={sizeOfText} color={"black"}>Home</Text>

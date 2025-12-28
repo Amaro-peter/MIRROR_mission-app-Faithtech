@@ -5,9 +5,9 @@ import React from 'react';
 function MenuPageButtons() {
   // Custom button style and hover handlers
   const buttonStyle: React.CSSProperties = {
-    backgroundColor: "#FFC3A5",
+    backgroundColor: "#fea375ff",
     border: "2px solid black",
-    color: "#444",
+    color: "#000000ff",
     fontSize: "1rem",
     fontWeight: "bold",
     transition: "all 0.25s ease-in-out",
