@@ -34,7 +34,7 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
       right={0}
       zIndex={1000}
       bg="white"
-      borderBottom="1px solid #FFA888"
+      borderBottom="2px solid black"
       boxShadow="0 2px 4px rgba(0,0,0,0.06)"
       px={{ base: 4, md: 8 }}
       h={navHeight}
@@ -57,11 +57,13 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
               minWidth="100px"
               height="auto"
             />
+
             <NavBarItems
               sizeOfIcon="1.5em"
               sizeOfText="0.875em"
               isLargerThanBase={isLargerThanBase}
             />
+
           </Flex>
         ) : (
           <Flex
@@ -71,6 +73,7 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
             w="100%"
           >
             <Return />
+
             <Flex align="center">
 
               <Search sizeOfIcon="1.5em" sizeOfText="0.75em" />
@@ -91,7 +94,7 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                 </MenuButton>
                 <MenuList
                   bg="#ffffffff"
-                  border="2px solid #ff8766b3"
+                  border="2px solid #ff8766cb"
                   boxShadow="0 6px 24px rgba(255, 168, 136, 0.18)"
                   zIndex={3001}
                   px={2}
@@ -106,12 +109,12 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     fontWeight="semibold"
                     fontFamily="Inter, sans-serif"
                     borderRadius="md"
-                    border="1.5px solid #FFD2BC"
+                    border="1.5px solid #000000ff"
                     mb={2}
                     _hover={{
                       bg: "#FF8866",
                       color: "white",
-                      borderColor: "#FF8866",
+                      borderColor: "#000000ff",
                       boxShadow: "0 2px 8px rgba(255, 168, 136, 0.10)",
                       transform: "scale(1.04)",
                     }}
@@ -128,12 +131,12 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     fontWeight="semibold"
                     fontFamily="Inter, sans-serif"
                     borderRadius="md"
-                    border="1.5px solid #FFD2BC"
+                    border="1.5px solid #000000ff"
                     mb={2}
                     _hover={{
                       bg: "#FF8866",
                       color: "white",
-                      borderColor: "#FF8866",
+                      borderColor: "#000000ff",
                       boxShadow: "0 2px 8px rgba(255, 168, 136, 0.10)",
                       transform: "scale(1.04)",
                     }}
@@ -150,12 +153,12 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     fontWeight="semibold"
                     fontFamily="Inter, sans-serif"
                     borderRadius="md"
-                    border="1.5px solid #FFD2BC"
+                    border="1.5px solid #000000ff"
                     mb={2}
                     _hover={{
                       bg: "#FF8866",
                       color: "white",
-                      borderColor: "#FF8866",
+                      borderColor: "#000000ff",
                       boxShadow: "0 2px 8px rgba(255, 168, 136, 0.10)",
                       transform: "scale(1.04)",
                     }}
@@ -172,11 +175,11 @@ function NavBar({ isLargerThanBase }: NavBarProps) {
                     fontWeight="semibold"
                     fontFamily="Inter, sans-serif"
                     borderRadius="md"
-                    border="1.5px solid #FFD2BC"
+                    border="1.5px solid #000000ff"
                     _hover={{
                       bg: "#FF8866",
                       color: "white",
-                      borderColor: "#FF8866",
+                      borderColor: "#000000ff",
                       boxShadow: "0 2px 8px rgba(255, 168, 136, 0.10)",
                       transform: "scale(1.04)",
                     }}

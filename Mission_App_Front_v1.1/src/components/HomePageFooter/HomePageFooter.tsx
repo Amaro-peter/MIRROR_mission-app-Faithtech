@@ -58,7 +58,6 @@ function HomePageFooter() {
             </Text>
             <Text
               fontSize={{ base: "sm", md: "md" }}
-              color="gray.600"
               textAlign={{ base: "center", md: "left" }}
               maxW="300px"
             >
@@ -73,7 +72,7 @@ function HomePageFooter() {
             flex={1}
             display={{ base: "none", md: "flex" }}
           >
-            <Text fontSize="sm" fontWeight="semibold" color="gray.700" mb={1}>
+            <Text fontSize="sm" fontWeight="semibold" mb={1}>
               Links Rápidos
             </Text>
             {footerLinks.map((link) => (
@@ -81,7 +80,6 @@ function HomePageFooter() {
                 key={link.label}
                 href={link.href}
                 fontSize="sm"
-                color="gray.600"
                 _hover={{ color: "orange.500", textDecoration: "none" }}
                 transition="color 0.2s"
               >
@@ -151,7 +149,6 @@ function HomePageFooter() {
               key={link.label}
               href={link.href}
               fontSize="xs"
-              color="gray.600"
               _hover={{ color: "orange.500", textDecoration: "none" }}
             >
               {link.label}
@@ -159,7 +156,7 @@ function HomePageFooter() {
           ))}
         </HStack>
 
-        <Divider borderColor="gray.300" />
+        <Divider borderColor="gray.500" />
 
         {/* Copyright */}
         <Flex

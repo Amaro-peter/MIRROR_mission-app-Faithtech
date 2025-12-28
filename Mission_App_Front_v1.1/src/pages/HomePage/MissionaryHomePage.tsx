@@ -2,10 +2,8 @@ import React from 'react';
 import {
     Box,
     Container,
-    Divider,
     Flex,
     Stack,
-    useBreakpointValue,
     Text,
 } from '@chakra-ui/react';
 import HomePageFooter from '../../components/HomePageFooter/HomePageFooter';
@@ -78,7 +76,7 @@ function MissionaryHomePage() {
                 mt={{ base: 3, md: 4 }}
             >
                 <Flex
-                    bg="#FFEFE759"
+                    bg="gray.700"
                     flex="1"
                     width="100%"
                     direction="column"
@@ -93,7 +91,7 @@ function MissionaryHomePage() {
                         overflow="hidden"
                         minH="0"
                     >
-                        <Stack spacing={{ base: 4, md: 6 }} width="100%" align="stretch">
+                        <Stack spacing={{ base: 3, md: 4 }} width="100%" align="stretch">
                             {/* Header */}
                             <Box flex={{ base: 'none', md: 2 }} mt={{ base: 6, md: 10 }} w="100%">
                                 <MissionaryHeader 
@@ -154,9 +152,7 @@ function MissionaryHomePage() {
                         </Stack>
                     </Container>
 
-                    <Divider w="full" h="2px" bg="gray.200" mt={{ base: 8, md: 10 }} />
-
-                    <Box as="footer" py={{ base: 4, md: 6 }}>
+                    <Box as="footer" py={{ base: 3, md: 5 }}>
                         <HomePageFooter />
                     </Box>
                 </Flex>

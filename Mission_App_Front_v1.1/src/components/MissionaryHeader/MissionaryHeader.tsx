@@ -109,14 +109,13 @@ function MissionaryHeader({
   }, [internalActiveTab, isControlled, onTabChange]);
 
   return (
-    <Container maxW="container.lg" px={{ base: 0, sm: 4 }}>
+    <Container maxW="container.lg" px={{ base: 0, sm: 2 }}>
       <Flex
         w="100%"
-        maxW={{ base: "100%", md: "85%", lg: "80%" }}
         bg="white"
         color="black"
         border="1px solid"
-        borderColor="gray.200"
+        borderColor="black"
         borderRadius={{ base: 8, md: 12 }}
         p={{ base: 4, sm: 5, md: 6 }}
         boxShadow="lg"

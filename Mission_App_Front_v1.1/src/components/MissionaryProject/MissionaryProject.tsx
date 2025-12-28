@@ -7,7 +7,6 @@ import {
     Grid,
     GridItem,
     Heading,
-    Image,
     Text,
     Stack,
     AspectRatio,
@@ -18,16 +17,14 @@ import {
     ModalCloseButton,
     ModalBody,
     Input,
-    Spinner,
+    Link,
 } from '@chakra-ui/react';
-
-/**
- * Simplified, always-rendering MyWork component.
- * Removed external hooks and complex logic so layout displays while app is rebuilt.
- */
+// Import Zoom component and styles
+import Zoom from 'react-medium-image-zoom';
+import 'react-medium-image-zoom/dist/styles.css';
 
 const FALLBACK_IMAGE =
-    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675"><rect width="100%" height="100%" fill="%23EEE"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="32" fill="%23999">Sem imagem disponível</text></svg>';
+    '/public/default_test_img.webp';
 
 type Project = {
     title?: string;
@@ -39,20 +36,32 @@ type Project = {
 const DEFAULT_PROJECT: Project = {
     title: 'Projeto ainda a ser definido',
     description:
-        'Descrição ainda a ser definida. Este texto é apenas um placeholder para visualização do layout enquanto a lógica real é reconstruída.',
+        'Descrição ainda a ser definida. Este texto é apenas um placeholder para visualização do layout enquanto a lógica real é reconstruída. Este é um exemplo de texto longo para testar a funcionalidade de "Ler mais". Se o texto ultrapassar trezentos e cinquenta caracteres, ele será truncado automaticamente para manter a interface limpa e organizada, permitindo que o usuário escolha expandir o conteúdo se desejar ler todos os detalhes do projeto missionário.',
     publicPhoto: '',
     publicYoutubeLink: '',
 };
 
-const MyWork: FC<{ unauthenticated?: boolean }> = ({ unauthenticated = false }) => {
-    // Minimal local state to control simple UI pieces
+const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = ({ 
+    unauthenticated = false,
+    project = DEFAULT_PROJECT 
+}) => {
     const [isLinkOpen, setIsLinkOpen] = useState(false);
     const [isUnauthDonateOpen, setIsUnauthDonateOpen] = useState(false);
     const [copied, setCopied] = useState(false);
+    
+    // Feature: Read More State
+    const [isExpanded, setIsExpanded] = useState(false);
 
-    const userProject = DEFAULT_PROJECT;
+    const userProject = project;
     const hasImage = Boolean(userProject.publicPhoto && userProject.publicPhoto.trim());
     const linkValue = typeof window !== 'undefined' ? window.location.href : 'https://example.local/';
+
+    // Feature: Description Truncation Logic
+    const description = userProject.description ?? "";
+    const isLongDescription = description.length > 200;
+    const displayDescription = (isLongDescription && !isExpanded) 
+        ? `${description.substring(0, 200)}...` 
+        : description;
 
     const handleCopyLink = async () => {
         try {
@@ -63,81 +72,87 @@ const MyWork: FC<{ unauthenticated?: boolean }> = ({ unauthenticated = false }) 
             setTimeout(() => setCopied(false), 2000);
         } catch {
             setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
         }
     };
 
     return (
-        <Container maxW="container.lg" py={4}>
-            <Box
-                bg="white"
-                color="black"
-                borderRadius="md"
-                border="1px solid"
-                borderColor="gray.200"
-                boxShadow="sm"
-                p={{ base: 4, md: 6 }}
-                mx="auto"
+        <Container maxW="container.lg" px={{ base: 0, sm: 2 }}>
+            <Flex
+            w="100%"
+            bg="white"
+            color="black"
+            border="1px solid"
+            borderColor="black"
+            borderRadius={{ base: 8, md: 12 }}
+            p={{ base: 2, sm: 4, md: 6 }}
+            boxShadow="lg"
+            direction="column"
+            mx="auto"
+            gap={{ base: 3, md: 4 }}
             >
-                <Flex justify="space-between" align={"center"} mb={4} flexDir={{ base: 'column', md: 'row' }} gap={2}>
-                    <Heading as="h3" size="md" fontFamily="Inter, sans-serif">
+                {/* Header Section */}
+                <Flex justify="space-between" align={"center"} mb={2} flexDir={{ base: 'column', md: 'row' }} gap={2}>
+                    <Heading as="h3" size="md" fontFamily="Inter, sans-serif" fontWeight="900">
                         Projeto de impacto
                     </Heading>
 
-                    <Button
-                        size={{ base: 'sm', md: 'md' }}
-                        border="2px solid"
-                        borderColor="black"
-                        borderRadius="full"
-                        bg="#FFC3A5"
-                        boxShadow="0 0 10px rgba(255, 185, 153, 0.5)"
-                        w={{ base: "50%", md: "auto" }}
-                        _hover={{
-                            bg: "#FF8866",
-                            boxShadow: "0 0 15px rgba(255, 185, 153, 0.8)",
-                            transform: "scale(1.02)",
-                        }}
-                        onClick={() => {
-                            /* placeholder edit action */
-                        }}
-                        aria-label="Editar projeto"
-                    >
-                        Editar
-                    </Button>
+                    {!unauthenticated && (
+                        <Button
+                            size="md"
+                            w={{ base: '50%', md: 'auto' }}
+                            border="2px solid"
+                            borderColor="black"
+                            borderRadius="full"
+                            bg="#FFC3A5"
+                            boxShadow="0 0 10px rgba(255, 185, 153, 0.5)"
+                            _hover={{
+                                bg: "#FF8866",
+                                boxShadow: "0 0 15px rgba(255, 185, 153, 0.8)",
+                                transform: "scale(1.02)",
+                            }}
+                            onClick={() => {/* Navigate to edit */}}
+                        >
+                            Editar
+                        </Button>
+                    )}
                 </Flex>
 
-                <Grid templateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={{ base: 4, md: 6 }} alignItems="start">
+                <Grid templateColumns={{ base: '1fr', md: '1.2fr 1fr' }} gap={{ base: 6, md: 10 }} alignItems="start">
+                    {/* Left Column: Media (Photo & Video) */}
                     <GridItem>
-                        <Stack spacing={4}>
+                        <Stack spacing={6}>
                             {hasImage ? (
-                                <Image
-                                    src={userProject.publicPhoto}
-                                    alt={userProject.title ?? 'Imagem do projeto'}
-                                    objectFit="cover"
-                                    width="100%"
-                                    borderRadius="md"
-                                    loading="lazy"
-                                    fallback={
-                                        <Flex height="240px" align="center" justify="center">
-                                            <Spinner />
-                                        </Flex>
-                                    }
-                                />
+                                <Zoom>
+                                    <img
+                                        src={userProject.publicPhoto}
+                                        alt={userProject.title ?? 'Imagem do projeto'}
+                                        width="100%"
+                                        loading="lazy"
+                                    />
+                                </Zoom>
                             ) : (
-                                <Box
-                                    bg="gray.50"
-                                    height={{ base: '200px', md: '280px' }}
-                                    borderRadius="md"
-                                    display="flex"
-                                    alignItems="center"
-                                    justifyContent="center"
-                                >
-                                    <Image src={FALLBACK_IMAGE} alt="fallback" maxW="100%" maxH="100%" />
-                                </Box>
+                                <Zoom>
+                                    <img
+                                        src={hasImage ? userProject.publicPhoto : FALLBACK_IMAGE}
+                                        alt={userProject.title ?? 'Imagem do projeto'}
+                                        style={{
+                                            width: "100%",
+                                            height: "auto",
+                                            borderRadius: "0.25rem",
+                                            border: "2px solid #424242ff",
+                                            transition: "transform 0.2s",
+                                            opacity: hasImage ? 1 : 0.85,
+                                            cursor: "pointer",
+                                        }}
+                                        loading="lazy"
+                                        onError={e => { e.currentTarget.src = FALLBACK_IMAGE; }}
+                                    />
+                                </Zoom>
                             )}
 
-                            {userProject.publicYoutubeLink ? (
-                                <AspectRatio ratio={16 / 9} width="100%">
+                            {/* Feature: Video below photo */}
+                            {userProject.publicYoutubeLink && (
+                                <AspectRatio ratio={16 / 9} width="100%" borderRadius="md" overflow="hidden" boxShadow="sm">
                                     <iframe
                                         src={userProject.publicYoutubeLink}
                                         title={userProject.title ?? 'Vídeo do projeto'}
@@ -147,27 +162,41 @@ const MyWork: FC<{ unauthenticated?: boolean }> = ({ unauthenticated = false }) 
                                         allowFullScreen
                                     />
                                 </AspectRatio>
-                            ) : null}
+                            )}
                         </Stack>
                     </GridItem>
 
+                    {/* Right Column: Content */}
                     <GridItem>
-                        <Stack spacing={4}>
-                            <Box>
-                                <Text fontSize={{ base: 'lg', md: 'xl' }} fontWeight="semibold" fontFamily="Inter, sans-serif">
-                                    {userProject.title}
-                                </Text>
-                            </Box>
+                        <Stack spacing={5}>
+                            <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight="800" fontFamily="Inter, sans-serif" lineHeight="shorter">
+                                {userProject.title}
+                            </Text>
 
                             <Box>
-                                <Text fontSize="md" lineHeight="tall" whiteSpace="pre-wrap" textAlign="justify">
-                                    {userProject.description}
+                                <Text fontSize="md" lineHeight="tall" textAlign={"center"} fontWeight={"semibold"} color="black">
+                                    {displayDescription}
                                 </Text>
+                                {/* Feature: Read More / Less Button */}
+                                {isLongDescription && (
+                                    <Link 
+                                        onClick={() => setIsExpanded(!isExpanded)} 
+                                        color="blue.600" 
+                                        fontWeight="bold" 
+                                        fontSize="sm"
+                                        mt={1}
+                                        display="inline-block"
+                                        _hover={{ textDecoration: 'underline' }}
+                                    >
+                                        {isExpanded ? "Ler menos" : "Ler mais"}
+                                    </Link>
+                                )}
                             </Box>
 
-                            <Flex gap={3} wrap="wrap" mt={2}>
+                            <Flex gap={3} wrap="wrap" pt={4}>
                                 <Button
-                                    size="sm"
+                                    flex={1}
+                                    minW="140px"
                                     border="2px solid"
                                     borderColor="black"
                                     borderRadius="full"
@@ -184,10 +213,11 @@ const MyWork: FC<{ unauthenticated?: boolean }> = ({ unauthenticated = false }) 
                                 </Button>
 
                                 <Button
-                                    size="sm"
+                                    size="md"
                                     border="2px solid"
                                     borderColor="black"
                                     borderRadius="full"
+                                    px={6}
                                     bg="#FFC3A5"
                                     boxShadow="0 0 10px rgba(255, 185, 153, 0.5)"
                                     _hover={{
@@ -203,18 +233,19 @@ const MyWork: FC<{ unauthenticated?: boolean }> = ({ unauthenticated = false }) 
                         </Stack>
                     </GridItem>
                 </Grid>
-            </Box>
+            </Flex>
 
+            {/* Modals remain the same but with consistent styling */}
             <Modal isOpen={isLinkOpen} onClose={() => setIsLinkOpen(false)} isCentered>
-                <ModalOverlay />
-                <ModalContent mx={3}>
-                    <ModalHeader>Compartilhar página</ModalHeader>
+                <ModalOverlay backdropFilter="blur(4px)" />
+                <ModalContent mx={3} borderRadius="xl">
+                    <ModalHeader borderBottom="1px solid" borderColor="gray.100">Compartilhar página</ModalHeader>
                     <ModalCloseButton />
-                    <ModalBody>
-                        <Stack spacing={4} w="full" maxW="md" p={4}>
-                            <Input value={linkValue} isReadOnly placeholder="Link" size="md" border="2px solid" borderColor="black" />
-                            <Button bg="orange.400" color="white" w="full" _hover={{ bg: 'orange.500' }} onClick={handleCopyLink}>
-                                {copied ? 'Copiado' : 'Copiar Link'}
+                    <ModalBody py={6}>
+                        <Stack spacing={4}>
+                            <Input value={linkValue} isReadOnly size="md" border="2px solid" borderColor="black" focusBorderColor="orange.400" />
+                            <Button bg="orange.400" color="white" h="45px" _hover={{ bg: 'orange.500' }} onClick={handleCopyLink}>
+                                {copied ? 'Copiado!' : 'Copiar Link'}
                             </Button>
                         </Stack>
                     </ModalBody>
@@ -222,18 +253,18 @@ const MyWork: FC<{ unauthenticated?: boolean }> = ({ unauthenticated = false }) 
             </Modal>
 
             <Modal isOpen={isUnauthDonateOpen} onClose={() => setIsUnauthDonateOpen(false)} isCentered>
-                <ModalOverlay />
-                <ModalContent mx={3}>
-                    <ModalHeader>Deseja doar?</ModalHeader>
+                <ModalOverlay backdropFilter="blur(4px)" />
+                <ModalContent mx={3} borderRadius="xl">
+                    <ModalHeader borderBottom="1px solid" borderColor="gray.100">Deseja doar?</ModalHeader>
                     <ModalCloseButton />
-                    <ModalBody>
-                        <Stack spacing={4} w="full" maxW="md" p={4} align="center">
-                            <Heading size="md">Cadastre-se primeiro!</Heading>
-                            <Text fontSize="md" textAlign="center">
-                                Crie uma conta para poder apoiar esta missão.
+                    <ModalBody py={8}>
+                        <Stack spacing={4} align="center">
+                            <Heading size="md" textAlign="center">Cadastre-se primeiro!</Heading>
+                            <Text fontSize="md" textAlign="center" color="gray.600">
+                                Crie uma conta para poder apoiar esta missão e acompanhar os impactos.
                             </Text>
-                            <Button color="black" w="full" bg="#E6B89C" _hover={{ bg: '#FFB999' }} onClick={() => {}}>
-                                Cadastre-se
+                            <Button color="black" w="full" h="45px" bg="#E6B89C" _hover={{ bg: '#FFB999' }} onClick={() => {}}>
+                                Cadastre-se agora
                             </Button>
                         </Stack>
                     </ModalBody>
@@ -243,4 +274,4 @@ const MyWork: FC<{ unauthenticated?: boolean }> = ({ unauthenticated = false }) 
     );
 };
 
-export default MyWork;
+export default MissionaryProject;
