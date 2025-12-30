@@ -109,7 +109,7 @@ function MissionaryHeader({
   }, [internalActiveTab, isControlled, onTabChange]);
 
   return (
-    <Container maxW="container.lg" px={{ base: 0, sm: 2 }}>
+    <Container maxW="container.xl" px={{ base: 0, sm: 2 }}>
       <Flex
         w="100%"
         bg="white"

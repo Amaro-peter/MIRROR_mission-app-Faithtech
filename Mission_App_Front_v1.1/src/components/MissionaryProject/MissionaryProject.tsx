@@ -34,15 +34,15 @@ type Project = {
 };
 
 const DEFAULT_PROJECT: Project = {
-    title: 'Projeto ainda a ser definido',
+    title: 'Jovens Com um Missão',
     description:
-        'Descrição ainda a ser definida. Este texto é apenas um placeholder para visualização do layout enquanto a lógica real é reconstruída. Este é um exemplo de texto longo para testar a funcionalidade de "Ler mais". Se o texto ultrapassar trezentos e cinquenta caracteres, ele será truncado automaticamente para manter a interface limpa e organizada, permitindo que o usuário escolha expandir o conteúdo se desejar ler todos os detalhes do projeto missionário.',
+        'South Africa has a strong culture of social and charitable efforts aimed at addressing poverty, inequality, and social injustice. Many non-governmental organizations (NGOs), faith-based groups, and community initiatives work across the country to provide food, education, healthcare, and housing support to disadvantaged communities. Key areas of focus include helping orphans and vulnerable children, supporting people affected by HIV/AIDS, promoting youth development, and empowering women. Corporate social responsibility programs also play an important role, with businesses contributing to social upliftment through funding, skills development, and job creation initiatives. These efforts are vital in building a more inclusive and equitable society in South Africa.',
     publicPhoto: '',
-    publicYoutubeLink: '',
+    publicYoutubeLink: "https://www.youtube.com/embed/Qng-qJi0Wpg?list=RDGMEMMib4QpREwENw3_jAc0YgNwVMQng-qJi0Wpg",
 };
 
 const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = ({ 
-    unauthenticated = false,
+    unauthenticated = true,
     project = DEFAULT_PROJECT 
 }) => {
     const [isLinkOpen, setIsLinkOpen] = useState(false);
@@ -76,7 +76,7 @@ const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = 
     };
 
     return (
-        <Container maxW="container.lg" px={{ base: 0, sm: 2 }}>
+        <Container maxW="container.xl" px={{ base: 0, sm: 2 }}>
             <Flex
             w="100%"
             bg="white"
@@ -88,10 +88,10 @@ const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = 
             boxShadow="lg"
             direction="column"
             mx="auto"
-            gap={{ base: 3, md: 4 }}
+            gap={{ base: 2, md: 4 }}
             >
                 {/* Header Section */}
-                <Flex justify="space-between" align={"center"} mb={2} flexDir={{ base: 'column', md: 'row' }} gap={2}>
+                <Flex justify="space-between" align={"center"} mb={1} flexDir={{ base: 'column', md: 'row' }} gap={2}>
                     <Heading as="h3" size="md" fontFamily="Inter, sans-serif" fontWeight="900">
                         Projeto de impacto
                     </Heading>
@@ -117,10 +117,11 @@ const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = 
                     )}
                 </Flex>
 
-                <Grid templateColumns={{ base: '1fr', md: '1.2fr 1fr' }} gap={{ base: 6, md: 10 }} alignItems="start">
-                    {/* Left Column: Media (Photo & Video) */}
+                <Grid templateColumns={{ base: '1fr', md: '1.4fr 1fr' }} gap={{ base: 2, md: 10 }} alignItems="start">
+
+                    {/* Right Column: Media (Photo & Video) */}
                     <GridItem>
-                        <Stack spacing={6}>
+                        <Stack spacing={2}>
                             {hasImage ? (
                                 <Zoom>
                                     <img
@@ -149,34 +150,22 @@ const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = 
                                     />
                                 </Zoom>
                             )}
-
-                            {/* Feature: Video below photo */}
-                            {userProject.publicYoutubeLink && (
-                                <AspectRatio ratio={16 / 9} width="100%" borderRadius="md" overflow="hidden" boxShadow="sm">
-                                    <iframe
-                                        src={userProject.publicYoutubeLink}
-                                        title={userProject.title ?? 'Vídeo do projeto'}
-                                        frameBorder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                        referrerPolicy="strict-origin-when-cross-origin"
-                                        allowFullScreen
-                                    />
-                                </AspectRatio>
-                            )}
                         </Stack>
                     </GridItem>
 
-                    {/* Right Column: Content */}
+                    {/* Left Column: Content */}
                     <GridItem>
-                        <Stack spacing={5}>
-                            <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight="800" fontFamily="Inter, sans-serif" lineHeight="shorter">
+                        <Stack spacing={1}>
+                            <Text fontSize={{ base: 'xl', md: '2xl' }} align={"center"} fontWeight="800" fontFamily="Inter, sans-serif" lineHeight="shorter">
                                 {userProject.title}
                             </Text>
 
                             <Box>
-                                <Text fontSize="md" lineHeight="tall" textAlign={"center"} fontWeight={"semibold"} color="black">
-                                    {displayDescription}
-                                </Text>
+                                <Box>
+                                    <Text fontSize={{ base: 'md', md: 'xl' }} lineHeight="tall" textAlign={"justify"} fontWeight={"semibold"} color="black">
+                                        {displayDescription}
+                                    </Text>
+                                </Box>
                                 {/* Feature: Read More / Less Button */}
                                 {isLongDescription && (
                                     <Link 
@@ -193,7 +182,7 @@ const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = 
                                 )}
                             </Box>
 
-                            <Flex gap={3} wrap="wrap" pt={4}>
+                            <Flex gap={3} wrap="wrap" pt={2}>
                                 <Button
                                     flex={1}
                                     minW="140px"
@@ -230,9 +219,35 @@ const MissionaryProject: FC<{ unauthenticated?: boolean; project?: Project }> = 
                                     Link
                                 </Button>
                             </Flex>
+
+                            <Flex mt={{ base: 2, md: 4 }} justify="center">
+                                    {/* Mobile: show video inside left column (stacked on top of text) */}
+                                    {userProject.publicYoutubeLink && (
+                                        <AspectRatio
+                                            ratio={16 / 9}
+                                            width="100%"
+                                            borderRadius="md"
+                                            overflow="hidden"
+                                            boxShadow="sm"
+                                        >
+                                            <iframe
+                                                src={userProject.publicYoutubeLink}
+                                                title={userProject.title ?? 'Vídeo do projeto'}
+                                                frameBorder="0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                referrerPolicy="strict-origin-when-cross-origin"
+                                                allowFullScreen
+                                            />
+                                        </AspectRatio>
+                                    )}
+                            </Flex>
+
                         </Stack>
                     </GridItem>
+
                 </Grid>
+
+                
             </Flex>
 
             {/* Modals remain the same but with consistent styling */}

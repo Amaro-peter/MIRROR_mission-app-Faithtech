@@ -8,7 +8,7 @@ import {
 } from '@chakra-ui/react';
 import HomePageFooter from '../../components/HomePageFooter/HomePageFooter';
 import MissionaryHeader from '../../components/MissionaryHeader/MissionaryHeader';
-import MyWork from '../../components/MissionaryProject/MissionaryProject';
+import MissionaryProject from '../../components/MissionaryProject/MissionaryProject';
 
 // Minimal stubs for missing components so the page renders until you refactor others.
 
@@ -85,7 +85,7 @@ function MissionaryHomePage() {
                     px={{ base: 3, md: 0 }}
                 >
                     <Container
-                        maxW="container.lg"
+                        maxW="container.xl"
                         flex="1"
                         p={0}
                         overflow="hidden"
@@ -113,8 +113,8 @@ function MissionaryHomePage() {
 
                             {/* Main sections: Impact Project / NewPost */}
                             <Box w="100%">
-                                {activeTab === 'Projeto' && unauthenticated && <MyWork unauthenticated={unauthenticated} />}
-                                {activeTab === 'Projeto' && !unauthenticated && <MyWork />}
+                                {activeTab === 'Projeto' && unauthenticated && <MissionaryProject unauthenticated={unauthenticated} />}
+                                {activeTab === 'Projeto' && !unauthenticated && <MissionaryProject />}
                                 {activeTab === 'Postagens' && visitingOwnProfileAndAuth && <NewPost />}
                             </Box>
 
